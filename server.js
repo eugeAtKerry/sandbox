@@ -13,6 +13,7 @@ app.use(express.static('public'));
 
 // Store registrations in memory (in production, use a database)
 let registrations = [];
+let registrationCounter = 0;
 
 // Serve the registration form
 app.get('/', (req, res) => {
@@ -21,8 +22,9 @@ app.get('/', (req, res) => {
 
 // Handle form submission
 app.post('/api/register', (req, res) => {
+    registrationCounter++;
     const registration = {
-        id: Date.now(),
+        id: `${Date.now()}-${registrationCounter}`,
         firstName: req.body.firstName,
         lastName: req.body.lastName,
         email: req.body.email,
@@ -52,10 +54,15 @@ app.post('/api/register', (req, res) => {
 
     registrations.push(registration);
     
-    // Save to file
-    fs.writeFileSync(
+    // Save to file (async for better performance)
+    fs.writeFile(
         path.join(__dirname, 'registrations.json'),
-        JSON.stringify(registrations, null, 2)
+        JSON.stringify(registrations, null, 2),
+        (err) => {
+            if (err) {
+                console.error('Error saving registration:', err);
+            }
+        }
     );
 
     res.json({ 
@@ -79,6 +86,7 @@ if (fs.existsSync(path.join(__dirname, 'registrations.json'))) {
     try {
         const data = fs.readFileSync(path.join(__dirname, 'registrations.json'), 'utf8');
         registrations = JSON.parse(data);
+        registrationCounter = registrations.length;
         console.log(`Loaded ${registrations.length} existing registrations`);
     } catch (err) {
         console.error('Error loading registrations:', err);

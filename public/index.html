@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration Form</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Event Registration</h1>
+            <p class="subtitle">Register for our upcoming event</p>
+        </header>
+
+        <div id="messageBox" class="message-box hidden"></div>
+
+        <form id="registrationForm">
+            <div class="form-section">
+                <h2>Personal Information</h2>
+                
+                <div class="form-group">
+                    <label for="firstName">First Name <span class="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="firstName" 
+                        name="firstName" 
+                        required
+                        placeholder="Enter your first name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="lastName">Last Name <span class="required">*</span></label>
+                    <input 
+                        type="text" 
+                        id="lastName" 
+                        name="lastName" 
+                        required
+                        placeholder="Enter your last name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        required
+                        placeholder="your.email@example.com"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone"
+                        placeholder="+1 (555) 123-4567"
+                    >
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2>Event Details</h2>
+                
+                <div class="form-group">
+                    <label for="eventName">Event Name</label>
+                    <input 
+                        type="text" 
+                        id="eventName" 
+                        name="eventName"
+                        placeholder="Annual Tech Conference 2026"
+                        value="Annual Tech Conference 2026"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="attendeeType">Attendee Type <span class="required">*</span></label>
+                    <select id="attendeeType" name="attendeeType" required>
+                        <option value="">Select an option</option>
+                        <option value="regular">Regular Attendee</option>
+                        <option value="speaker">Speaker</option>
+                        <option value="sponsor">Sponsor</option>
+                        <option value="volunteer">Volunteer</option>
+                        <option value="vip">VIP</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dietaryRestrictions">Dietary Restrictions / Special Requirements</label>
+                    <textarea 
+                        id="dietaryRestrictions" 
+                        name="dietaryRestrictions"
+                        rows="4"
+                        placeholder="Please let us know if you have any dietary restrictions or special requirements..."
+                    ></textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    Register for Event
+                </button>
+                <button type="reset" class="btn btn-secondary">
+                    Clear Form
+                </button>
+            </div>
+        </form>
+
+        <footer>
+            <p>Fields marked with <span class="required">*</span> are required</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

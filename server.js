@@ -2,16 +2,36 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const path = require('path');
 const fs = require('fs');
+const rateLimit = require('express-rate-limit');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Rate limiting to prevent abuse
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 100, // Limit each IP to 100 requests per windowMs
+    message: 'Too many requests from this IP, please try again later.'
+});
+
+const registrationLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 10, // Limit each IP to 10 registrations per 15 minutes
+    message: 'Too many registration attempts. Please try again later.'
+});
 
 // Middleware
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use(express.static('public'));
+app.use('/api/', limiter); // Apply rate limiting to all API routes
 
 // Store registrations in memory (in production, use a database)
+// Note: This is a demo application. In production:
+// - Use a proper database (PostgreSQL, MongoDB, etc.)
+// - Add authentication/authorization for the /api/registrations endpoint
+// - Implement proper error handling and logging
+// - Use a queue mechanism for file writes to prevent race conditions
 let registrations = [];
 let registrationCounter = 0;
 
@@ -20,8 +40,8 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-// Handle form submission
-app.post('/api/register', (req, res) => {
+// Handle form submission with stricter rate limiting
+app.post('/api/register', registrationLimiter, (req, res) => {
     registrationCounter++;
     const registration = {
         id: `${Date.now()}-${registrationCounter}`,
